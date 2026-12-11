@@ -1,7 +1,33 @@
-# Goffy
+# Mac Picks Up
 
-A real-time voice assistant on the Mac mini. You FaceTime it from your iPhone (or it calls you),
-talk naturally, interrupt it whenever you like, and it does real work on the Mac through Claude Code.
+**FaceTime your Mac. It answers, talks back, and does real work for you.**
+
+Goffy is a voice assistant that lives on a Mac mini. You call it from your iPhone like you would
+call a person (or it calls you), talk naturally, interrupt it whenever you like, and it gets things
+done on the Mac through [Claude Code](https://claude.com/claude-code): "fix the header on my
+site", "what are you working on?", "cancel that".
+
+- **Real phone call**: no app on the phone, just FaceTime.
+- **Fast voice**: Gemini Live answers in under a second.
+- **Free backup voice that runs on the Mac**: Whisper + Gemma 3 + Kokoro, about 1 to 1.5 seconds,
+  no internet needed.
+- **It can call you**: when Claude Code has been waiting on you for 30 minutes.
+- **Locked to you**: only callers you list are connected; everyone else hears "not authorized".
+
+Needs: an Apple Silicon Mac that stays on, macOS with FaceTime, Python 3.10 or newer, Homebrew,
+and the `claude` command line tool. Built and tested on a Mac mini M4 (16 GB), macOS 27.
+
+Quick start:
+
+```bash
+git clone https://github.com/kakarot0105/mac-picks-up.git goffy && cd goffy
+```
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && cp .env.example .env
+```
+
+Then follow "One-time setup" below.
 
 ```
 iPhone ──FaceTime──► Mac mini FaceTime ──BlackHole 2ch──► goffy.py ──► Gemini Live (voice, <1 s)
@@ -168,9 +194,7 @@ wording was tuned against test conversations, so re-test before changing it.
   and control apps unattended, with Claude Code's safety check blocking clearly dangerous actions.
   `acceptEdits` limits it to editing files; `bypassPermissions` removes the check entirely.
 - Goffy's tasks use the command-line `claude`'s sign-in, which is separate from the desktop app's:
-  check with `claude auth status`, sign in with `claude auth login`. Away from the Mac?
-  `remote_signin/start.sh` prints a one-time link: open it on your phone, sign in, and paste the
-  code Claude shows; the page hands it to `claude auth login` on the Mac and then closes.
+  check with `claude auth status`, sign in with `claude auth login`.
 - `.env` holds your key: never share or commit it.
 
 ## Limits
@@ -183,3 +207,11 @@ wording was tuned against test conversations, so re-test before changing it.
   tweak after a macOS update (last adjusted for macOS 27.2).
 - On a call Goffy can tell you Claude Code is waiting, but it can't answer Claude Code for you:
   you reply in the Claude app.
+
+## Contributing
+
+Ideas, bug reports and fixes are welcome: open an issue or a pull request.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
