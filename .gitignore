@@ -1,0 +1,19 @@
+# secrets and personal settings
+.env
+# virtual environments
+.venv/
+.venv-local/
+__pycache__/
+# runtime state, logs, generated audio
+*.log
+*.lock
+*.wav
+*.m4a
+.heard
+.voicemail
+.last_call
+.not_authorized.key
+.claude/
+.omc/
+# separate helper, not part of Goffy
+remote_signin/
